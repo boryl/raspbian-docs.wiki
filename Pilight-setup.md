@@ -24,11 +24,13 @@ Terminal:
 
 /etc/network/interfaces
 
-```auto lo
+```
+auto lo
 iface lo inet loopback
 allow-hotplug eth0
 auto eth0
-iface eth0 inet static```
+iface eth0 inet static
+```
 
 
 https://zsiti.eu/433mhz-rf-remote-control-on-raspberry-pi/
