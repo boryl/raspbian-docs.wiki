@@ -4,7 +4,7 @@ echo "deb http://apt.pilight.org/ nightly main" >> /etc/apt/sources.list.d/pilig
 wget -O - http://apt.pilight.org/pilight.key | apt-key add -
 apt-get update
 apt-get install pilight
-````
+```
 
 /etc/pilight/config.json
 
