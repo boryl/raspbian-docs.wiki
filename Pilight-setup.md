@@ -10,12 +10,15 @@ apt-get install pilight
 
 ```"gpio-platform": "raspberrypizero"```
 
-```"hardware": {
+```
+"hardware": {
 		"433gpio": {
 			"sender": 0,
 			"receiver": 1
 		}
-	},```
+	},
+```
+Terminal:
 
 ```sudo iptables -A INPUT -s 127.0.0.1 -j ACCEPT```
 
