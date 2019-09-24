@@ -8,7 +8,7 @@ apt-get install pilight
 
 /etc/pilight/config.json
 
-```"gpio-platform": "raspberrypizero"````
+```"gpio-platform": "raspberrypizero"```
 
 ```"hardware": {
 		"433gpio": {
