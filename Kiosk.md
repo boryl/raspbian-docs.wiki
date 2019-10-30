@@ -38,3 +38,5 @@ fi
 ```
 
 Source: http://badlywired.com/2017/09/recipe-for-a-raspberry-pi-kiosk/
+
+Alternative: https://desertbot.io/blog/raspberry-pi-touchscreen-kiosk-setup
