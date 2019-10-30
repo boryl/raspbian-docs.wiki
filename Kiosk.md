@@ -40,3 +40,8 @@ fi
 Source: http://badlywired.com/2017/09/recipe-for-a-raspberry-pi-kiosk/
 
 Alternative: https://desertbot.io/blog/raspberry-pi-touchscreen-kiosk-setup
+
+# source the user's bashrc if it exists
+if [ -f "${HOME}/.bashrc" ] ; then
+  source "${HOME}/.bashrc"
+fi
