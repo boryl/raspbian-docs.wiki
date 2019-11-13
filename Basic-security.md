@@ -13,6 +13,7 @@
 **4. Sudo without password**
 
 `sudo visudo`
+`/etc/sudoers.d/010_pi-nopasswd`
 
 Scroll down to the bottom of the file and duplicate the entry for "pi", using the new users name. 
 
