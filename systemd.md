@@ -1,7 +1,7 @@
-Create service file:
+Create service file:  
     sudo nano /etc/systemd/system/myname.service
 
-Edit file:
+Edit file:  
     [Unit]
     Description=My Miscellaneous Service
     After=network.target
@@ -17,7 +17,7 @@ Edit file:
     [Install]
     WantedBy=multi-user.target
 
-Activate service:
+Activate service:  
     sudo su
     systemctl daemon-reload
     systemctl restart myservice.service
