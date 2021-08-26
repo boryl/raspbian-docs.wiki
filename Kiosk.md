@@ -80,6 +80,14 @@ sudo apt-get install mesa-utils
 sudo apt-get install libsdl2-dev
 ```
 
+or
+
+```
+libgles2-mesa-dev
+```
+
+(todo: verify solutions)
+
 Enable hardware acceleration in raspi-config
 
 Chromium flags
