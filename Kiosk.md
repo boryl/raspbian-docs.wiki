@@ -72,7 +72,7 @@ unset color_prompt force_color_prompt
 
 ```
 
-** Fix for hardware acceleration in Chromium **
+**Fix for hardware acceleration in Chromium**
 
 ```
 sudo apt-get install libgles2-mesa
