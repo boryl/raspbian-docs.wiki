@@ -2,53 +2,51 @@
 
 `sudo raspi-config` -> Boot options
 
-**2. Install Chromium, xinit and xdotool**
+**2. Install minimum GUI components and Chromium**
 
-`sudo apt-get install chromium-browser`
+`sudo apt-get install --no-install-recommends xserver-xorg x11-xserver-utils xinit openbox`
+`sudo apt-get install --no-install-recommends chromium-browser`
 
-`sudo apt-get install xinit`
+**3. Edit Openbox config**
 
-`apt-get install xdotool`
-
-**3. Setup kiosk**
-
-`nano ~/.xinitrc`
+`sudo nano /etc/xdg/openbox/autostart`
 
 Add:
 
 ```
-#!/bin/sh
-xset s off
-xset s noblank
-xset -dpms
+xset -dpms            # turn off display power management system
+xset s noblank        # turn off screen blanking
+xset s off            # turn off screen saver
 
-exec chromium-browser --incognito --kiosk http://your-site
+# Remove exit errors from the config files that could trigger a warning
+sed -i 's/"exited_cleanly":false/"exited_cleanly":true/' ~/.config/chromium/'Local State'
+sed -i 's/"exited_cleanly":false/"exited_cleanly":true/; s/"exit_type":"[^"]\+"/"exit_type":"Normal"/' ~/.config/chromium/Default/Preferences
+
+# Run Chromium in kiosk mode
+chromium-browser  --noerrdialogs --disable-infobars --kiosk $KIOSK_URL
 ```
 
-**4. Autostart**
+**4. Setup the environment**
 
-`nano ~/.profile`
+`sudo nano /etc/xdg/openbox/environment`
 
 Add:
 
 ```
-if [ -z "$SSH_TTY" ]; then
-    startx -- -nocursor
-fi
+export KIOSK_URL=http://localhost:8000
 ```
 
-Source: http://badlywired.com/2017/09/recipe-for-a-raspberry-pi-kiosk/
+**5. Start the X server on boot**
 
-Alternative: https://desertbot.io/blog/raspberry-pi-touchscreen-kiosk-setup
-```
-# source the user's bashrc if it exists
-if [ -f "${HOME}/.bashrc" ] ; then
-  source "${HOME}/.bashrc"
-fi
-```
+`touch ~/.bash_profile`
 
-Color bash_rc
+`sudo nano ~/.bash_profile`
+
+Add:
+
 ```
+[[ -z $DISPLAY && $XDG_VTNR -eq 1 ]] && startx -- -nocursor
+
 # uncomment for a colored prompt, if the terminal has the capability; turned
 # off by default to not distract the user: the focus in a terminal window
 # should be on the output of commands, not on the prompt
@@ -71,4 +69,20 @@ else
     PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
 fi
 unset color_prompt force_color_prompt
+
 ```
+
+** Fix for hardware acceleration in Chromium **
+
+```
+sudo apt-get install libgles2-mesa
+sudo apt-get install mesa-utils
+sudo apt-get install libsdl2-dev
+```
+
+Enable hardware acceleration in raspi-config
+
+Chromium flags
+`chromium-browser --kiosk --noerrdialogs --use-gl=egl --enable-gpu-rasterization --enable-native-gpu-memory-buffers --ignore-gpu-blacklist --disable-infobars --check-for-update-interval=1 --simulate-critical-update`
+
+Source: https://desertbot.io/blog/raspberry-pi-touchscreen-kiosk-setup
