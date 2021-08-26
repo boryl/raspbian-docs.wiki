@@ -72,7 +72,7 @@ unset color_prompt force_color_prompt
 
 ```
 
-**Fix for hardware acceleration in Chromium**
+**Fixes for hardware acceleration in Chromium**
 
 ```
 sudo apt-get install libgles2-mesa
@@ -83,6 +83,7 @@ sudo apt-get install libsdl2-dev
 Enable hardware acceleration in raspi-config
 
 Chromium flags
+
 `chromium-browser --kiosk --noerrdialogs --use-gl=egl --enable-gpu-rasterization --enable-native-gpu-memory-buffers --ignore-gpu-blacklist --disable-infobars --check-for-update-interval=1 --simulate-critical-update`
 
 Source: https://desertbot.io/blog/raspberry-pi-touchscreen-kiosk-setup
