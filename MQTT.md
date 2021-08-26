@@ -81,6 +81,65 @@ client.connect(mqtt_broker_ip, mqtt_port)
 client.loop_start()
 ```
 
+JavaScript example
+
+```
+<html>
+
+<head>
+    <script src="js/paho-mqtt-min.js" type="text/javascript">
+    </script>
+
+    <script>
+        // Create a client instance
+        client = new Paho.MQTT.Client("localhost", 9001, "client1");
+
+        // set callback handlers
+        client.onConnectionLost = onConnectionLost;
+        client.onMessageArrived = onMessageArrived;
+
+        var options = {
+            onSuccess: onConnect
+        }
+
+        // connect the client
+        client.connect(options);
+
+        // called when the client connects
+        function onConnect() {
+            // Once a connection has been made, make a subscription and send a message.
+            console.log("Connected");
+            client.subscribe("a_topic");
+        }
+
+        // called when the client loses its connection
+        function onConnectionLost(responseObject) {
+            if (responseObject.errorCode !== 0) {
+                console.log("onConnectionLost:" + responseObject.errorMessage);
+            }
+        }
+
+        // called when a message arrives
+        function onMessageArrived(message) {
+            console.log("Msg:" + JSON.parse(message.payloadString));
+            console.log("Topic:" + message.destinationName);
+            
+            // Send 0 on status topic
+            message = new Paho.MQTT.Message("0");
+            message.destinationName = "status";
+            client.send(message);
+        }
+    </script>
+</head>
+
+<body>
+    <div>MQTT Connection</div>
+</body>
+
+</html>
+```
+
+
 https://www.eclipse.org/paho/index.php?page=clients/js/index.php
 
 https://www.instructables.com/id/How-to-Use-MQTT-With-the-Raspberry-Pi-and-ESP8266/
