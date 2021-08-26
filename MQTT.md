@@ -14,6 +14,9 @@ Delete this line. Add the following lines to the bottom of the file.
 ```
 allow_anonymous false
 listener 1883
+
+listener 9001
+protocol websockets
 ```
 
 https://www.eclipse.org/paho/index.php?page=clients/js/index.php
