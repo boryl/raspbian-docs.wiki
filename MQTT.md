@@ -19,6 +19,15 @@ listener 9001
 protocol websockets
 ```
 
+Command to send message from terminal:
+
+`mosquitto_pub -h localhost -t [topic] -m [message]`
+
+Command to subscribe to topic:
+
+`mosquitto_sub -h localhost -v -t [topic]`
+
+
 Python example
 
 `pip3 install paho-mqtt`
