@@ -1,1 +1,1 @@
-http://kamilslab.com/2017/03/13/how-to-perform-a-quiet-boot-on-the-raspberry-pi/
+https://www.ampron.eu/article/tutorial-simplest-way-to-remove-boot-text-on-the-raspberry-pi-based-kiosk-or-digital-signage-display/
