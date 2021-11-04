@@ -12,6 +12,11 @@ Format new card: https://www.sdcard.org/downloads/formatter/
 
 `sudo diskutil eject /dev/rdisk2`
 
+***
+
+Change disk2s1 and rdisk2 based on the `df -h` result
+
+***
 
 ## BACKUP A WORKING CARD ##
 `df -h`
