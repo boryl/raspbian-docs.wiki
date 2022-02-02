@@ -8,7 +8,7 @@ Format new card: https://www.sdcard.org/downloads/formatter/
 
 `sudo diskutil unmount /dev/disk2s1`
 
-`sudo gzip -dc ~/raspbian-image.img  | sudo dd bs=1m of=/dev/rdisk2`
+`sudo gzip -dc ~/image-to-restore.img.gz  | sudo dd bs=1m of=/dev/rdisk2`
 
 `sudo diskutil eject /dev/rdisk2`
 
@@ -23,7 +23,7 @@ Change disk2s1 and rdisk2 based on the `df -h` result
 
 `sudo diskutil unmount /dev/disk2s1`
 
-`sudo dd if=/dev/disk2 bs=1m | gzip > ~/sd-card-image.img.gz`
+`sudo dd if=/dev/disk2 bs=1m | gzip > ~/name-of-image-to-save.img.gz`
 
 `sudo diskutil eject /dev/rdisk2`
 
